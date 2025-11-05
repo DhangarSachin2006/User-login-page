@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive User Login</title>
+    <!-- Load Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    screens: {
+                        // Customizing breakpoint names for clarity based on the prompt
+                        'lg': '1024px', // Large Screen
+                        'xl': '1280px', // Extra Large Screen
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Google icon SVG embedded directly for reliability */
+        .google-icon {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='20px' height='20px'%3E%3Cpath fill='%23FFC107' d='M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.084 8-11.303 8c-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4C12.955 4 4 12.955 4 24s8.955 20 20 20s20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z'/%3E%3Cpath fill='%23FF3D00' d='M6.306 14.691L14.64 21.083l-1.079 1.176C11.13 18.067 9.176 16.096 6.306 14.691z'/%3E%3Cpath fill='%234CAF50' d='M14.64 36.909L6.306 43.309c3.09 1.559 6.84 2.409 10.978 2.409c5.071 0 9.876-1.921 13.407-5.385l-5.657-5.657c-2.428 1.583-5.462 2.544-8.723 2.544z'/%3E%3Cpath fill='%231976D2' d='M43.611 20.083L38.444 24l5.166 4.917c.251-1.267.389-2.576.389-3.917c0-2.616-.833-5.11-2.389-7.152z'/%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            width: 20px;
+            height: 20px;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4 sm:p-8">
+
+    <!-- MAIN CONTAINER - Handles the responsive layout -->
+    <!-- Mobile: Standard flex column layout. Desktop (lg): Two-column flex row, background white, shadow -->
+    <div class="flex flex-col lg:flex-row w-full max-w-sm lg:max-w-6xl xl:max-w-7xl bg-white rounded-xl shadow-2xl overflow-hidden min-h-[500px]">
+
+        <!-- COLUMN 1: LOGIN FORM CARD -->
+        <div class="w-full lg:w-1/2 flex items-center justify-center p-8 sm:p-12 lg:p-16">
+            <div class="w-full max-w-sm">
+                <!-- Header -->
+                <h1 class="text-3xl font-bold text-gray-800 text-center mb-1">Login</h1>
+                <p class="text-gray-500 text-center mb-6 text-sm">Enter your credential to access your account</p>
+
+                <!-- Google Login Button -->
+                <button class="flex items-center justify-center w-full py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition duration-150 ease-in-out mb-6">
+                    <div class="google-icon"></div>
+                    Login with Google
+                </button>
+
+                <!-- OR Divider -->
+                <div class="flex items-center mb-6">
+                    <hr class="flex-grow border-t border-gray-300">
+                    <span class="mx-4 text-gray-500 text-xs uppercase font-medium">Or</span>
+                    <hr class="flex-grow border-t border-gray-300">
+                </div>
+
+                <!-- Login Form -->
+                <form>
+                    <!-- Email Address Field -->
+                    <div class="mb-4">
+                        <label for="email" class="block text-xs font-medium text-gray-700 mb-1">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="example@gmail.com"
+                               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm placeholder-gray-400">
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="mb-2">
+                        <label for="password" class="block text-xs font-medium text-gray-700 mb-1">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Password"
+                               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm placeholder-gray-400">
+                    </div>
+
+                    <!-- Forgot Password Link -->
+                    <div class="flex justify-end mb-6">
+                        <a href="#" class="text-xs text-blue-600 hover:text-blue-700 font-medium">Forgot Password?</a>
+                    </div>
+
+                    <!-- Login Button -->
+                    <button type="submit"
+                            class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-150 ease-in-out mb-4">
+                        Login
+                    </button>
+                </form>
+
+                <!-- Don't have an account link -->
+                <p class="text-center text-xs text-gray-600">
+                    Don't have an account?
+                    <a href="#" class="text-blue-600 hover:text-blue-700 font-medium ml-1">Register here</a>
+                </p>
+
+            </div>
+        </div>
+
+        <!-- COLUMN 2: IMAGE PANEL -->
+        <!-- Hidden by default, visible on large screens (lg) and up -->
+        <div class="hidden lg:block lg:w-1/2 bg-gray-50 relative">
+            <!-- 
+                Image Source: Using the requested Freepik image URL as a fallback 
+                and a placeholder for immediate display, as direct external fetching 
+                may be restricted in the runtime environment.
+            -->
+            <img src="https://placehold.co/800x800/e0f2fe/0369a1?text=Login+Image+Placeholder" 
+                 alt="Young woman pointing up, suggesting an idea"
+                 class="absolute inset-0 w-full h-full object-cover rounded-tr-xl rounded-br-xl"
+                 onerror="this.onerror=null;this.src='https://img.freepik.com/free-photo/young-happy-woman-with-good-idea-signwhite-shirt-fullportrait_10881326.htm';">
+
+        </div>
+
+    </div>
+
+</body>
+</html>
